@@ -1,0 +1,294 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Наша история любви</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            background: #fef7f0;
+            color: #2c2418;
+            line-height: 1.5;
+        }
+
+        /* Шапка и навигация */
+        header {
+            background: #fff5eb;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #f0e2d4;
+        }
+
+        nav {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #a56b3a;
+            transition: 0.2s;
+            padding: 0.3rem 0;
+        }
+
+        nav a:hover {
+            color: #753d1a;
+            border-bottom: 2px solid #e2bc8c;
+        }
+
+        /* Основные блоки-страницы */
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem 4rem;
+            border-bottom: 1px solid #f3e5d9;
+        }
+
+        .page:last-child {
+            border-bottom: none;
+        }
+
+        /* заголовки */
+        h1 {
+            font-size: 2.6rem;
+            text-align: center;
+            color: #b45f2b;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            color: #c17a46;
+            margin: 1rem 0 2rem;
+            font-weight: 400;
+            border-left: 4px solid #e2bc8c;
+            border-right: 4px solid #e2bc8c;
+            display: inline-block;
+            width: auto;
+            padding: 0 1.2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* текст */
+        .intro-text {
+            font-size: 1.3rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 1.5rem auto;
+            background: #ffffffcc;
+            padding: 1.5rem;
+            border-radius: 48px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        /* галерея */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            flex: 1 1 260px;
+            max-width: 320px;
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            transition: transform 0.25s ease;
+            text-align: center;
+            padding-bottom: 1rem;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 3px solid #ffd8b5;
+        }
+
+        .gallery-caption {
+            padding: 0.8rem 0.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #7b4a2a;
+        }
+
+        /* страница с теплыми словами */
+        .letter {
+            background: #fffaf5;
+            border-radius: 48px;
+            padding: 2.2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .letter p {
+            margin-bottom: 1.2rem;
+        }
+
+        .signature {
+            margin-top: 2rem;
+            text-align: right;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #b45f2b;
+            border-top: 1px dashed #eedbcb;
+            padding-top: 1rem;
+        }
+
+        /* сердечко */
+        .heart {
+            color: #d46b3e;
+            font-size: 1.3rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #fff5eb;
+            color: #ad7a55;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                gap: 1.5rem;
+            }
+            .page {
+                padding: 2rem 1rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .intro-text {
+                font-size: 1.1rem;
+                padding: 1rem;
+            }
+            .letter {
+                padding: 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* кнопка плавного скролла */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="#home">❤️ Главная</a>
+        <a href="#gallery">📸 Никах</a>
+        <a href="#words">📖 Сердцу</a>
+    </nav>
+</header>
+
+<!-- СТРАНИЦА 1: Главная / приветствие -->
+<section id="home" class="page">
+    <div style="text-align: center;">
+        <h1>Наша история</h1>
+        <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">🤍</div>
+        <div class="intro-text">
+            <p>Для тебя, любимая 🌹<br>
+            Здесь — наши воспоминания, наш светлый день Никах<br> и слова, которые идут от самого сердца.</p>
+            <p style="margin-top: 1rem;">Спасибо, что ты у меня есть.</p>
+        </div>
+        <div style="margin: 2rem auto 1rem; width: 80px; height: 3px; background: #f0cfb0;"></div>
+        <p style="font-size: 1rem; color: #a66a3a;">Пролистай ниже — там наш день, улыбки и нежность ✨</p>
+    </div>
+</section>
+
+<!-- СТРАНИЦА 2: Галерея (Никах) -->
+<section id="gallery" class="page">
+    <div class="section-title">
+        <h2>📷 День нашего Никаха</h2>
+        <p style="text-align: center; margin-top: 0.5rem;">светлые моменты, которые навсегда в душе</p>
+    </div>
+
+    <div class="gallery">
+        <!-- Здесь вставь свои фото. Замени "photo1.jpg" на имена твоих файлов -->
+        <div class="gallery-item">
+            <img src="nikah1.jpg" alt="Наш Никах фото 1" onerror="this.src='https://placehold.co/600x400/f7e5d4/9b5e2e?text=Загрузи+фото'">
+            <div class="gallery-caption">🌙 В день согласия</div>
+        </div>
+        <div class="gallery-item">
+            <img src="nikah2.jpg" alt="Наш Никах фото 2" onerror="this.src='https://placehold.co/600x400/f7e5d4/9b5e2e?text=Загрузи+фото'">
+            <div class="gallery-caption">💍 Две судьбы — одна любовь</div>
+        </div>
+        <div class="gallery-item">
+            <img src="nikah3.jpg" alt="Наш Никах фото 3" onerror="this.src='https://placehold.co/600x400/f7e5d4/9b5e2e?text=Загрузи+фото'">
+            <div class="gallery-caption">🤲 Благословение</div>
+        </div>
+    </div>
+    <p style="text-align: center; font-size: 0.9rem; margin-top: 1rem; color:#ab7a57;">(нажми на фото — можно будет увеличить, если добавить скрипт, но и так пусть хранят тепло)</p>
+</section>
+
+<!-- СТРАНИЦА 3: Тёплые слова про жену -->
+<section id="words" class="page">
+    <div class="section-title">
+        <h2>📖 Тёплые слова тебе, любимая</h2>
+    </div>
+    <div class="letter">
+        <p>❤️ <strong>Моя дорогая жена,</strong> ❤️</p>
+        <p>Я смотрю на наши фотографии и чувствую, как сердце наполняется благодарностью. Ты — не просто моя жена, ты — моя тихая гавань, моя поддержка и лучший свет в каждом дне.</p>
+        <p>Твоя улыбка согревает даже тогда, когда мы далеко друг от друга. Твоя забота и любовь изменили меня, сделали сильнее и добрее. Каждый наш день вместе — это подарок, о котором я даже не мечтал.</p>
+        <p>Помнишь нашу церемонию Никах? В тот миг я понял, что Аллах подарил мне самого близкого человека. С тобой я хочу идти по жизни, смеяться, иногда спорить и тут же мириться, но главное — быть рядом.</p>
+        <p>Ты — невероятная женщина. Нежная, мудрая, красивая и честная. Я люблю твой голос, твои глаза, твою силу. Спасибо тебе за эти месяцы, что мы прожили как одно целое. Скоро всё наладится, мы будем ещё ближе, я обещаю.</p>
+        <p>Ты — моя судьба. 🤍</p>
+        <div class="signature">
+            Твой муж, который любит тебя больше слов <span class="heart">❤️</span>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+        <span style="background: #f8efdf; padding: 0.4rem 1.2rem; border-radius: 40px; font-size: 0.9rem;">🌹 бесконечно твой</span>
+    </div>
+</section>
+
+<footer>
+    <p>Сделано от всего сердца для неё · Наша любовь — в каждой строчке ✨</p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem;">«И среди Его знамений — то, что Он сотворил для вас жен из вас самих...» (30:21)</p>
+</footer>
+
+<!-- маленький скрипт для обработки отсутствующих фото (просто чтобы не пугало) -->
+<script>
+    // если хочешь — можешь удалить, ничего не сломает, просто заменяет отсутствующие фото на текст-заглушку. 
+    // Чтобы твои реальные фотографии отображались — положи их в ту же папку и назови nikah1.jpg, nikah2.jpg, nikah3.jpg (или измени пути в тегах img)
+    console.log("Сайт с любовью запущен ❤️");
+</script>
+</body>
+</html>

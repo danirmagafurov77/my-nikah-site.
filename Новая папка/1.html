@@ -1,0 +1,361 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Наш Никах — Семейный альбом</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #FAF6F1;
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', 'Times New Roman', serif;
+            color: #3E2C28;
+            line-height: 1.5;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .header {
+            background: #FFFFFFE6;
+            backdrop-filter: blur(4px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #F0E1D4;
+            padding: 0.8rem 0;
+        }
+
+        .nav-links {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            padding: 0 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #A66B46;
+            transition: 0.2s;
+            padding: 0.2rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #774D2F;
+            border-bottom-color: #EBC99C;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            border-bottom: 1px solid #F0E1D4;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.1rem;
+            font-weight: 400;
+            color: #B2764B;
+            letter-spacing: -0.2px;
+            display: inline-block;
+            background: #FFFFFFC0;
+            padding: 0.3rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+
+        .section-title p {
+            margin-top: 0.6rem;
+            color: #A1846B;
+            font-size: 1rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem 4rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            color: #C38453;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            color: #B28B6B;
+            margin-bottom: 1.5rem;
+        }
+
+        .quote {
+            max-width: 650px;
+            margin: 1.8rem auto 0;
+            font-style: italic;
+            background: #FEF9F3;
+            padding: 1rem 1.5rem;
+            border-radius: 48px;
+            color: #7D5C42;
+            font-size: 1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 15px 28px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            background: #EADBCE;
+        }
+
+        .photo-label {
+            padding: 0.8rem 0.5rem;
+            font-size: 0.95rem;
+            color: #A3714D;
+            background: #FFFDF9;
+            font-weight: 500;
+            border-top: 1px solid #F5E8DE;
+        }
+
+        .warm-block {
+            background: #FFFCF8;
+            border-radius: 48px;
+            padding: 2rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            margin: 1.2rem 0;
+        }
+
+        .warm-block p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.55;
+        }
+
+        .warm-greeting {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #BD7A4A;
+            margin-top: 1rem;
+        }
+
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .col h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #C18355;
+            margin-bottom: 1rem;
+            border-left: 3px solid #EAC194;
+            padding-left: 1rem;
+        }
+
+        footer {
+            background: #EEE3D8;
+            text-align: center;
+            padding: 2rem;
+            color: #886B51;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 700px) {
+            .section {
+                padding: 2rem 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .gallery-grid {
+                gap: 1rem;
+            }
+            .photo-card img {
+                height: 210px;
+            }
+            .warm-block p {
+                font-size: 1rem;
+            }
+        }
+
+        .heart-icon {
+            color: #DD8A64;
+            font-size: 1.2rem;
+        }
+
+        .small-note {
+            text-align: center;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+            color: #B5937A;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="nav-links">
+        <a href="#home">🏠 Главная</a>
+        <a href="#gallery">📸 Наш Никах</a>
+        <a href="#words">💌 Тёплые слова</a>
+        <a href="#parents">🌸 Родителям</a>
+    </div>
+</div>
+
+<!-- ГЛАВНАЯ -->
+<section id="home" class="section">
+    <div class="hero">
+        <h1>🤍 С любовью, навсегда 🤍</h1>
+        <div class="hero-sub">Наш день Никах — начало нашей семьи</div>
+        <div class="quote">
+            «Она — одеяние для вас, а вы — одеяние для них» (2:187)<br>
+            🌙 Благословение, которое мы храним в сердце.
+        </div>
+    </div>
+</section>
+
+<!-- ГАЛЕРЕЯ — ТОЛЬКО ВЫБРАННЫЕ ФОТО -->
+<section id="gallery" class="section">
+    <div class="section-title">
+        <h2>📖 Светлые мгновения</h2>
+        <p>Никах — день, когда две души стали одной семьёй</p>
+    </div>
+
+    <div class="gallery-grid">
+        <!-- 1. В день обета -->
+        <div class="photo-card">
+            <img src="1.jpg" alt="В день обета" onerror="this.src='https://placehold.co/500x350/FDE8D8/B87C4A?text=В+день+обета'">
+            <div class="photo-label">💍 В день обета</div>
+        </div>
+        <!-- 2. Счастливые глаза -->
+        <div class="photo-card">
+            <img src="2.jpg" alt="Счастливые глаза" onerror="this.src='https://placehold.co/500x350/FDE8D8/B87C4A?text=Счастливые+глаза'">
+            <div class="photo-label">🌹 Счастливые глаза</div>
+        </div>
+        <!-- 3. Дуа и благословение -->
+        <div class="photo-card">
+            <img src="3.jpg" alt="Дуа и благословение" onerror="this.src='https://placehold.co/500x350/FDE8D8/B87C4A?text=Дуа+и+благословение'">
+            <div class="photo-label">🤲 Дуа и благословение</div>
+        </div>
+        <!-- 4. Родители и улыбки -->
+        <div class="photo-card">
+            <img src="4.jpg" alt="Родители и улыбки" onerror="this.src='https://placehold.co/500x350/FDE8D8/B87C4A?text=Родители+и+улыбки'">
+            <div class="photo-label">✨ Родители и улыбки</div>
+        </div>
+        <!-- 5. Семейный круг -->
+        <div class="photo-card">
+            <img src="5.jpg" alt="Семейный круг" onerror="this.src='https://placehold.co/500x350/FDE8D8/B87C4A?text=Семейный+круг'">
+            <div class="photo-label">🏵️ Семейный круг</div>
+        </div>
+        <!-- 6. Счастье крупным планом -->
+        <div class="photo-card">
+            <img src="6.jpg" alt="Счастье крупным планом" onerror="this.src='https://placehold.co/500x350/FDE8D8/B87C4A?text=Счастье+крупным+планом'">
+            <div class="photo-label">💫 Счастье крупным планом</div>
+        </div>
+    </div>
+    <div class="small-note">
+        🕊️ Для родителей — каждый кадр хранит тепло нашего дня
+    </div>
+</section>
+
+<!-- ТЁПЛЫЕ СЛОВА ЖЕНЕ -->
+<section id="words" class="section">
+    <div class="section-title">
+        <h2>📜 Тебе, любимая жена</h2>
+    </div>
+    <div class="warm-block">
+        <p>❤️ Моя родная, любимая женщина.</p>
+        <p>Каждый день я благодарю Всевышнего за то, что ты есть в моей жизни. Твоя доброта, твоя улыбка и даже наши споры — всё это живое доказательство настоящей любви. Ты — мой покой, моя опора и причина становиться лучше.</p>
+        <p>Я помню наш Никах как самый светлый день. В твоих глазах я увидел целый мир, с которым хочу состариться. Спасибо тебе за твоё терпение, заботу и ту нежность, которую ты даришь даже на расстоянии.</p>
+        <p>Обещаю беречь нашу семью, быть тебе опорой и радовать каждый день. Ты — самое прекрасное, что случилось в моей судьбе. 🤍</p>
+        <div class="warm-greeting">
+            Твой муж, который любит тебя безгранично <span class="heart-icon">❤️</span>
+        </div>
+    </div>
+</section>
+
+<!-- ДЛЯ РОДИТЕЛЕЙ -->
+<section id="parents" class="section">
+    <div class="section-title">
+        <h2>🌸 Дорогим родителям</h2>
+        <p>Спасибо за вашу любовь и воспитание</p>
+    </div>
+    <div class="two-columns">
+        <div class="col">
+            <h3>💖 Родителям жены</h3>
+            <div class="warm-block" style="margin-top:0;">
+                <p>Спасибо вам за вашу прекрасную дочь. Вы вырастили чуткую, верную и красивую женщину, с которой я хочу идти по жизни. Спасибо за ваше тепло, мудрость и поддержку. Мы всегда будем рядом и благодарны за каждый ваш совет.</p>
+                <p>Пусть Всевышний дарит вам здоровье и радость. Вы — наши самые дорогие люди.</p>
+            </div>
+        </div>
+        <div class="col">
+            <h3>🌿 Моим родителям</h3>
+            <div class="warm-block" style="margin-top:0;">
+                <p>Мама и папа, спасибо за ваше терпение, молитвы и воспитание. Вы научили меня уважать, любить и ценить семью. Спасибо, что приняли мою жену как родную дочь.</p>
+                <p>Отдельное спасибо за пример настоящей любви и за то, что всегда верили в меня. Мы вас очень любим.</p>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 1rem;">
+        <span style="background: #F2E4D8; padding: 0.3rem 1.5rem; border-radius: 50px;">✨ Да хранит Аллах наш семейный очаг ✨</span>
+    </div>
+</section>
+
+<footer>
+    <p>🌙 Создано с любовью и нежностью для нашей семьи</p>
+    <p style="margin-top: 0.3rem;">Никах — начало вечной истории 🤍</p>
+</footer>
+
+<script>
+    console.log("🌸 Сайт для родителей и любимой жены загружен. Нежность в каждой детали.");
+</script>
+</body>
+</html>
